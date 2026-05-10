@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Únete a CreditElite | Chamba en Préstamos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-navy: #0B132B;
+            --platinum: #F5F5F0;
+            --gold: #D4AF37;
+            --gold-dark: #B8942E;
+            --teal: #0A9396;
+            --teal-dark: #087578;
+            --text-dim: rgba(245, 245, 240, 0.65);
+            --text-dim-light: rgba(245, 245, 240, 0.45);
+            --glass-bg: rgba(11, 19, 43, 0.9);
+            --card-bg: rgba(255, 255, 255, 0.02);
+            --card-bg-hover: rgba(255, 255, 255, 0.04);
+            --border-subtle: rgba(212, 175, 55, 0.15);
+            --border-active: rgba(212, 175, 55, 0.5);
+            --border-medium: rgba(212, 175, 55, 0.35);
+            --shadow-gold: 0 0 30px rgba(212, 175, 55, 0.3);
+            --shadow-gold-intense: 0 0 60px rgba(212, 175, 55, 0.5);
+            --shadow-teal: 0 0 30px rgba(10, 147, 150, 0.3);
+            --transition-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --radius-sm: 12px;
+            --radius-md: 20px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--deep-navy);
+            color: var(--platinum);
+            overflow-x: hidden;
+            cursor: none;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px; height: 20px;
+            border-radius: 50%;
+            background: var(--gold);
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background 0.3s, border 0.3s;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.8);
+        }
+        .custom-cursor.hover-link {
+            width: 40px; height: 40px;
+            background: transparent;
+            border: 2px solid var(--gold);
+            box-shadow: 0 0 40px rgba(212, 175, 55, 1);
+        }
+        .custom-cursor.hover-btn {
+            width: 60px; height: 60px;
+            background: rgba(212, 175, 55, 0.15);
+            border: 2px solid var(--gold);
+            box-shadow: 0 0 60px rgba(212, 175, 55, 1);
+        }
+
+        #particles-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+        }
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--gold);
+            opacity: 0;
+            animation: floatParticle 10s infinite ease-in-out;
+        }
+        @keyframes floatParticle {
+            0% { opacity: 0; transform: translateY(105vh) scale(0); }
+            15% { opacity: 0.5; }
+            85% { opacity: 0.15; }
+            100% { opacity: 0; transform: translateY(-15vh) scale(1.8); }
+        }
+
+        .bg-grid {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+            background-image:
+                linear-gradient(rgba(212, 175, 55, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(212, 175, 55, 0.025) 1px, transparent 1px);
+            background-size: 50px 50px;
+            mask-image: radial-gradient(ellipse at center, black 25%, transparent 70%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 25%, transparent 70%);
+        }
+
+        .main-container {
+            position: relative; z-index: 1;
+            max-width: 1300px; margin: 0 auto; padding: 0 2rem;
+            min-height: 100vh;
+            display: flex; flex-direction: column; justify-content: center;
+            pointer-events: auto;
+        }
+
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            padding: 1.5rem 2.5rem;
+            display: flex; justify-content: space-between; align-items: center;
+            background: linear-gradient(180deg, rgba(11, 19, 43, 0.98) 0%, transparent 100%);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+        }
+        .navbar-logo {
+            font-family: 'Cinzel', serif; font-weight: 700; font-size: 1.6rem;
+            letter-spacing: 4px; color: var(--gold);
+            text-shadow: 0 0 25px rgba(212, 175, 55, 0.5);
+            transition: text-shadow 0.4s;
+        }
+        .navbar-logo:hover { text-shadow: 0 0 45px rgba(212, 175, 55, 0.9); }
+        .navbar-cta {
+            font-family: 'Inter', sans-serif; font-weight: 500; font-size: 0.85rem;
+            letter-spacing: 1.5px; color: var(--platinum); text-decoration: none;
+            padding: 0.7rem 1.8rem; border: 1px solid var(--gold); border-radius: 50px;
+            transition: all 0.4s var(--transition-smooth); cursor: pointer; text-transform: uppercase;
+        }
+        .navbar-cta:hover {
+            background: var(--gold); color: var(--deep-navy);
+            box-shadow: var(--shadow-gold); font-weight: 600;
+        }
+
+        .whatsapp-float {
+            position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+            background: #25D366; color: white; width: 60px; height: 60px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; text-decoration: none;
+            box-shadow: 0 4px 25px rgba(37, 211, 102, 0.4);
+            transition: all 0.4s var(--transition-smooth);
+            animation: pulseWhatsApp 2.5s infinite;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 6px 35px rgba(37, 211, 102, 0.6); }
+        @keyframes pulseWhatsApp {
+            0%, 100% { box-shadow: 0 4px 25px rgba(37, 211, 102, 0.4); }
+            50% { box-shadow: 0 8px 40px rgba(37, 211, 102, 0.7); }
+        }
+        .whatsapp-tooltip {
+            position: absolute; right: 75px; background: var(--deep-navy);
+            color: var(--platinum); padding: 0.6rem 1.2rem; border-radius: 20px;
+            font-size: 0.8rem; white-space: nowrap; border: 1px solid var(--border-subtle);
+            opacity: 0; pointer-events: none; transition: opacity 0.3s;
+        }
+        .whatsapp-float:hover .whatsapp-tooltip { opacity: 1; }
+
+        .hero-section { text-align: center; padding: 8rem 0 2rem; }
+        .hero-badge {
+            display: inline-block; padding: 0.5rem 1.8rem;
+            border: 1px solid var(--border-subtle); border-radius: 50px;
+            font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase;
+            color: var(--teal); margin-bottom: 2.5rem;
+            animation: fadeInDown 1s var(--transition-smooth);
+            background: rgba(10, 147, 150, 0.05);
+        }
+        .hero-title {
+            font-family: 'Cinzel', serif; font-weight: 700;
+            font-size: clamp(2.4rem, 5.5vw, 4.2rem); line-height: 1.18;
+            margin-bottom: 1.8rem; color: var(--platinum);
+            animation: fadeInUp 1s var(--transition-smooth) 0.2s backwards;
+        }
+        .hero-title .gold-text {
+            color: var(--gold); text-shadow: 0 0 50px rgba(212, 175, 55, 0.35);
+            position: relative; display: inline-block;
+        }
+        .hero-title .gold-text::after {
+            content: ''; position: absolute; bottom: -8px; left: 50%;
+            transform: translateX(-50%); width: 70%; height: 2px;
+            background: var(--gold); border-radius: 2px;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+        }
+        .hero-subtitle {
+            font-size: 1.15rem; font-weight: 300; color: var(--text-dim);
+            max-width: 650px; margin: 0 auto 3rem; line-height: 1.8;
+            animation: fadeInUp 1s var(--transition-smooth) 0.4s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(45px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.92); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .dna-section { margin-bottom: 3rem; animation: fadeInScale 1s var(--transition-smooth) 0.5s backwards; }
+        .dna-header { text-align: center; margin-bottom: 2rem; }
+        .dna-header h3 { font-family: 'Cinzel', serif; font-size: 1.5rem; color: var(--platinum); margin-bottom: 0.5rem; }
+        .dna-header p { color: var(--text-dim); font-size: 0.9rem; }
+        .dna-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; max-width: 900px; margin: 0 auto; }
+        .dna-item {
+            display: flex; align-items: flex-start; gap: 0.8rem; padding: 1rem 1.3rem;
+            background: var(--card-bg); border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md); transition: all 0.3s;
+        }
+        .dna-item:hover { border-color: var(--border-active); background: var(--card-bg-hover); }
+        .dna-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+        .dna-text { font-size: 0.85rem; color: var(--text-dim); line-height: 1.5; }
+        .dna-text strong { color: var(--platinum); font-weight: 600; }
+
+        .filter-container {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem;
+            justify-content: center; margin-bottom: 2.5rem;
+            animation: fadeInUp 1s var(--transition-smooth) 0.6s backwards;
+        }
+        .filter-card {
+            background: var(--card-bg); border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl); padding: 2.8rem 2rem; text-align: center;
+            cursor: pointer; position: relative; overflow: hidden;
+            transition: all 0.5s var(--transition-smooth);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            user-select: none; -webkit-user-select: none;
+        }
+        .filter-card::before {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.04), transparent 70%);
+            opacity: 0; transition: opacity 0.5s;
+        }
+        .filter-card:hover::before { opacity: 1; }
+        .filter-card::after {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.02), transparent);
+            transition: left 0.6s;
+        }
+        .filter-card:hover::after { left: 100%; }
+        .filter-card:hover {
+            border-color: var(--border-active); box-shadow: var(--shadow-gold);
+            transform: translateY(-10px); background: var(--card-bg-hover);
+        }
+        .filter-card.selected {
+            border-color: var(--gold); box-shadow: var(--shadow-gold-intense);
+            background: rgba(212, 175, 55, 0.06); transform: translateY(-10px);
+        }
+        .filter-card.selected::before {
+            opacity: 1; background: radial-gradient(circle at center, rgba(212, 175, 55, 0.08), transparent 70%);
+        }
+        .filter-icon { font-size: 3.5rem; margin-bottom: 1.5rem; transition: transform 0.5s var(--transition-smooth); display: block; }
+        .filter-card:hover .filter-icon { transform: scale(1.12) rotate(-3deg); }
+        .filter-card.selected .filter-icon { transform: scale(1.15); }
+        .filter-card-title { font-family: 'Cinzel', serif; font-weight: 600; font-size: 1.4rem; margin-bottom: 0.9rem; color: var(--platinum); letter-spacing: 0.5px; }
+        .filter-card-desc { font-size: 0.9rem; color: var(--text-dim); line-height: 1.7; font-weight: 300; }
+        .filter-card-tag {
+            display: inline-block; margin-top: 1.3rem; padding: 0.4rem 1.2rem; border-radius: 50px;
+            font-size: 0.68rem; letter-spacing: 2.5px; text-transform: uppercase; font-weight: 600;
+            background: rgba(10, 147, 150, 0.12); color: var(--teal); border: 1px solid rgba(10, 147, 150, 0.2); transition: all 0.3s;
+        }
+        .filter-card.senior-card .filter-card-tag { background: rgba(212, 175, 55, 0.1); color: var(--gold); border: 1px solid rgba(212, 175, 55, 0.25); }
+        .filter-card.certifier-card .filter-card-tag { background: rgba(212, 175, 55, 0.15); color: var(--gold); border: 1px solid rgba(212, 175, 55, 0.3); }
+        .filter-card.selected .filter-card-tag::after { content: ' | Clic para cerrar'; font-size: 0.6rem; letter-spacing: 1px; opacity: 0.7; }
+
+        .calculator-section { margin: 3rem 0; animation: fadeInScale 1s var(--transition-smooth) 0.7s backwards; }
+        .calculator-card {
+            max-width: 750px; margin: 0 auto; background: var(--card-bg);
+            border: 1px solid var(--border-subtle); border-radius: var(--radius-xl);
+            padding: 2.5rem 3rem; text-align: center;
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+        }
+        .calculator-card h3 { font-family: 'Cinzel', serif; font-size: 1.6rem; color: var(--platinum); margin-bottom: 0.5rem; }
+        .calculator-card .calc-subtitle { color: var(--text-dim); font-size: 0.9rem; margin-bottom: 2rem; }
+        .calc-result {
+            font-family: 'Cinzel', serif; font-size: 4rem; font-weight: 700; color: var(--gold);
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.5); margin-bottom: 0.3rem; transition: all 0.3s;
+        }
+        .calc-result-label { font-size: 0.85rem; color: var(--text-dim-light); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 2rem; }
+        .calc-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+        .calc-control { text-align: left; }
+        .calc-control label { display: block; font-weight: 500; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 0.5rem; }
+        .calc-control input[type="range"] { -webkit-appearance: none; width: 100%; height: 6px; background: rgba(212, 175, 55, 0.2); border-radius: 3px; outline: none; }
+        .calc-control input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none; width: 24px; height: 24px; background: var(--gold);
+            border-radius: 50%; cursor: pointer; box-shadow: 0 0 15px rgba(212, 175, 55, 0.5); transition: transform 0.2s;
+        }
+        .calc-control input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+        .calc-control .range-value { display: inline-block; margin-top: 0.3rem; font-weight: 600; color: var(--gold); font-size: 1.1rem; }
+        .calc-cta {
+            display: inline-block; padding: 0.8rem 2rem; background: transparent; border: 1px solid var(--gold);
+            color: var(--gold); border-radius: 50px; cursor: pointer; font-family: 'Inter', sans-serif;
+            font-weight: 600; font-size: 0.9rem; letter-spacing: 1px;
+            transition: all 0.4s var(--transition-smooth); text-transform: uppercase; text-decoration: none;
+        }
+        .calc-cta:hover { background: var(--gold); color: var(--deep-navy); box-shadow: var(--shadow-gold); }
+
+        .testimonials-section { margin: 5rem 0 3rem; animation: fadeInScale 1s var(--transition-smooth) 0.8s backwards; }
+        .testimonials-header { text-align: center; margin-bottom: 3rem; }
+        .testimonials-header h2 { font-family: 'Cinzel', serif; font-weight: 600; font-size: 2rem; color: var(--platinum); margin-bottom: 0.6rem; }
+        .testimonials-header p { color: var(--text-dim); font-size: 0.95rem; }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .testimonial-card {
+            background: var(--card-bg); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);
+            padding: 2.5rem 2rem; transition: all 0.4s var(--transition-smooth); position: relative; overflow: hidden;
+        }
+        .testimonial-card::before {
+            content: '"'; position: absolute; top: -15px; right: 20px; font-size: 8rem;
+            font-family: 'Cinzel', serif; color: var(--gold); opacity: 0.08; line-height: 1;
+        }
+        .testimonial-card:hover { border-color: var(--border-active); box-shadow: var(--shadow-gold); transform: translateY(-6px); background: var(--card-bg-hover); }
+        .testimonial-stars { color: var(--gold); font-size: 1.1rem; letter-spacing: 3px; margin-bottom: 1.2rem; }
+        .testimonial-text { font-size: 0.95rem; color: var(--text-dim); line-height: 1.7; font-style: italic; margin-bottom: 1.8rem; }
+        .testimonial-author { display: flex; align-items: center; gap: 1rem; }
+        .testimonial-avatar {
+            width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--teal));
+            display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem; color: var(--deep-navy); letter-spacing: 1px;
+        }
+        .testimonial-info .author-name { font-weight: 600; color: var(--platinum); font-size: 0.95rem; }
+        .testimonial-info .author-role { font-size: 0.78rem; color: var(--text-dim-light); margin-top: 0.2rem; }
+
+        .video-testimonials-section { margin: 5rem 0 3rem; animation: fadeInScale 1s var(--transition-smooth) 0.9s backwards; }
+        .video-testimonials-header { text-align: center; margin-bottom: 2.5rem; }
+        .video-testimonials-header h2 { font-family: 'Cinzel', serif; font-weight: 600; font-size: 2rem; color: var(--platinum); margin-bottom: 0.6rem; }
+        .video-testimonials-header p { color: var(--text-dim); font-size: 0.95rem; }
+        .video-main-container { max-width: 900px; margin: 0 auto 2rem; }
+        .video-player-wrapper {
+            position: relative; background: var(--card-bg); border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl); overflow: hidden; aspect-ratio: 16 / 9;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.4); transition: all 0.4s var(--transition-smooth);
+        }
+        .video-player-wrapper:hover { border-color: var(--border-medium); box-shadow: var(--shadow-gold); }
+        .video-player-wrapper video { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .video-placeholder {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, rgba(11, 19, 43, 0.95), rgba(11, 19, 43, 0.8));
+            z-index: 2; cursor: pointer; transition: opacity 0.4s;
+        }
+        .video-placeholder.hidden { opacity: 0; pointer-events: none; }
+        .video-placeholder-icon { font-size: 5rem; margin-bottom: 1rem; animation: pulsePlay 2s infinite; }
+        @keyframes pulsePlay { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.1); opacity: 1; } }
+        .video-placeholder-text { font-family: 'Cinzel', serif; font-size: 1.2rem; color: var(--gold); letter-spacing: 2px; }
+        .video-placeholder-hint { font-size: 0.8rem; color: var(--text-dim); margin-top: 0.5rem; }
+        .video-controls-bar {
+            display: flex; align-items: center; gap: 1rem; padding: 0.8rem 1.5rem;
+            background: rgba(11, 19, 43, 0.7); border-top: 1px solid var(--border-subtle); backdrop-filter: blur(10px);
+        }
+        .video-play-btn {
+            background: none; border: 1px solid var(--gold); color: var(--gold);
+            width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 0.9rem;
+            display: flex; align-items: center; justify-content: center; transition: all 0.3s; flex-shrink: 0;
+        }
+        .video-play-btn:hover { background: var(--gold); color: var(--deep-navy); }
+        .video-progress-bar {
+            flex: 1; height: 4px; background: rgba(255, 255, 255, 0.1); border-radius: 2px;
+            cursor: pointer; position: relative; overflow: visible;
+        }
+        .video-progress-fill { height: 100%; background: var(--gold); border-radius: 2px; transition: width 0.1s linear; position: relative; }
+        .video-progress-fill::after {
+            content: ''; position: absolute; right: -6px; top: 50%; transform: translateY(-50%);
+            width: 12px; height: 12px; background: var(--gold); border-radius: 50%;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.6); opacity: 0; transition: opacity 0.3s;
+        }
+        .video-progress-bar:hover .video-progress-fill::after { opacity: 1; }
+        .video-time { font-size: 0.75rem; color: var(--text-dim-light); flex-shrink: 0; min-width: 80px; text-align: right; letter-spacing: 1px; }
+        .video-thumbnails { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; max-width: 900px; margin: 0 auto; }
+        .video-thumb {
+            background: var(--card-bg); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+            padding: 1.2rem; cursor: pointer; transition: all 0.4s var(--transition-smooth);
+            display: flex; align-items: center; gap: 1rem; user-select: none; -webkit-user-select: none;
+        }
+        .video-thumb:hover { border-color: var(--border-active); background: var(--card-bg-hover); transform: translateY(-4px); box-shadow: var(--shadow-gold); }
+        .video-thumb.active { border-color: var(--gold); background: rgba(212, 175, 55, 0.08); box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+        .video-thumb-icon {
+            width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+            display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; color: var(--deep-navy);
+        }
+        .video-thumb.active .video-thumb-icon { animation: pulsePlay 2s infinite; background: var(--gold); box-shadow: 0 0 20px rgba(212, 175, 55, 0.5); }
+        .video-thumb-info .thumb-name { font-weight: 600; color: var(--platinum); font-size: 0.9rem; margin-bottom: 0.2rem; }
+        .video-thumb-info .thumb-role { font-size: 0.75rem; color: var(--text-dim-light); }
+        .video-thumb-info .thumb-duration { font-size: 0.7rem; color: var(--gold); margin-top: 0.2rem; letter-spacing: 1px; }
+        .video-upload-info {
+            text-align: center; margin-top: 1.5rem; padding: 1rem 2rem; background: var(--card-bg);
+            border: 1px dashed var(--border-subtle); border-radius: var(--radius-md); max-width: 900px;
+            margin-left: auto; margin-right: auto;
+        }
+        .video-upload-info p { font-size: 0.8rem; color: var(--text-dim-light); line-height: 1.6; }
+        .video-upload-info code { background: rgba(212, 175, 55, 0.1); color: var(--gold); padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; }
+
+        .form-wrapper {
+            max-width: 750px; margin: 0 auto; overflow: hidden;
+            transition: max-height 0.7s var(--transition-smooth), opacity 0.5s, margin 0.5s;
+            max-height: 0; opacity: 0; margin-top: 0; margin-bottom: 0;
+        }
+        .form-wrapper.active { max-height: 2000px; opacity: 1; margin-top: 3rem; margin-bottom: 5rem; }
+        .form-container {
+            background: var(--card-bg); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);
+            padding: 3.5rem 3rem; backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
+            animation: fadeInScale 0.5s var(--transition-smooth);
+        }
+        .form-header { text-align: center; margin-bottom: 3rem; }
+        .form-header h2 { font-family: 'Cinzel', serif; font-weight: 600; font-size: 2rem; color: var(--gold); margin-bottom: 0.6rem; }
+        .form-header p { color: var(--text-dim); font-size: 0.95rem; max-width: 450px; margin: 0 auto; }
+        .trainer-select { margin-bottom: 2.5rem; }
+        .trainer-select label { display: block; font-weight: 500; margin-bottom: 1rem; color: var(--platinum); font-size: 0.95rem; letter-spacing: 0.5px; }
+        .trainer-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+        .trainer-option {
+            padding: 1.3rem 1rem; border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+            cursor: pointer; transition: all 0.4s var(--transition-smooth); text-align: center;
+            background: var(--card-bg); position: relative; user-select: none; -webkit-user-select: none;
+        }
+        .trainer-option:hover { border-color: var(--teal); background: rgba(10, 147, 150, 0.04); box-shadow: var(--shadow-teal); transform: translateY(-3px); }
+        .trainer-option.selected-option { border-color: var(--teal); background: rgba(10, 147, 150, 0.1); box-shadow: 0 0 25px rgba(10, 147, 150, 0.25); }
+        .trainer-option .trainer-name { font-weight: 600; color: var(--platinum); font-size: 0.95rem; }
+        .trainer-option .trainer-specialty { font-size: 0.78rem; color: var(--text-dim-light); margin-top: 0.3rem; }
+        .trainer-option .vacancy-badge {
+            display: inline-block; margin-top: 0.5rem; padding: 0.2rem 0.7rem; border-radius: 50px;
+            font-size: 0.65rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+            background: rgba(212, 175, 55, 0.15); color: var(--gold); border: 1px solid rgba(212, 175, 55, 0.3);
+            animation: pulseVacancy 2s infinite;
+        }
+        @keyframes pulseVacancy { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+        .form-group { margin-bottom: 1.8rem; }
+        .form-group label { display: block; font-weight: 500; margin-bottom: 0.6rem; font-size: 0.88rem; color: var(--text-dim); letter-spacing: 0.5px; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 1rem 1.3rem; background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);
+            color: var(--platinum); font-family: 'Inter', sans-serif; font-size: 0.95rem; transition: all 0.35s; resize: vertical;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none; border-color: var(--gold); box-shadow: 0 0 20px rgba(212, 175, 55, 0.12); background: rgba(255, 255, 255, 0.04);
+        }
+        .form-group select {
+            appearance: none; -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23D4AF37' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: right 1.2rem center; cursor: pointer;
+        }
+        .form-group select option { background: var(--deep-navy); color: var(--platinum); }
+        .submit-btn {
+            width: 100%; padding: 1.3rem; background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+            color: var(--deep-navy); border: none; border-radius: var(--radius-sm);
+            font-family: 'Inter', sans-serif; font-weight: 700; font-size: 1rem; letter-spacing: 2px;
+            cursor: pointer; transition: all 0.45s var(--transition-smooth); text-transform: uppercase;
+            position: relative; overflow: hidden; margin-top: 0.5rem;
+        }
+        .submit-btn:hover { box-shadow: var(--shadow-gold-intense); transform: translateY(-3px); }
+        .submit-btn::after {
+            content: ''; position: absolute; top: -60%; left: -60%; width: 220%; height: 220%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.25), transparent); transition: left 0.7s;
+        }
+        .submit-btn:hover::after { left: 120%; }
+        .submit-btn:active { transform: translateY(0); }
+
+        /* ==================== SCROLL TO TOP ==================== */
+        .scroll-to-top {
+            position: fixed; bottom: 6rem; right: 2rem; z-index: 199;
+            width: 45px; height: 45px; border-radius: 50%;
+            background: var(--card-bg); border: 1px solid var(--gold); color: var(--gold);
+            display: flex; align-items: center; justify-content: center; cursor: pointer;
+            font-size: 1.2rem; opacity: 0; visibility: hidden; transform: translateY(20px);
+            transition: all 0.4s var(--transition-smooth);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        .scroll-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+        .scroll-to-top:hover { background: var(--gold); color: var(--deep-navy); box-shadow: var(--shadow-gold-intense); transform: translateY(-5px); }
+        .scroll-to-top .arrow-icon { transition: transform 0.3s; font-size: 1.3rem; line-height: 1; }
+        .scroll-to-top:hover .arrow-icon { transform: translateY(-3px); }
+
+        /* ==================== BOTONES SWITCH PERFIL ==================== */
+        .switch-buttons-container {
+            display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+            flex-wrap: wrap; margin-top: 1.5rem; padding-top: 1.5rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+        .switch-profile-btn {
+            background: var(--card-bg); border: 1px solid var(--border-subtle); color: var(--gold);
+            padding: 0.5rem 1rem; border-radius: 50px; cursor: pointer;
+            font-family: 'Inter', sans-serif; font-size: 0.75rem; font-weight: 600;
+            letter-spacing: 0.5px; transition: all 0.3s var(--transition-smooth); white-space: nowrap;
+        }
+        .switch-profile-btn:hover { background: var(--gold); color: var(--deep-navy); border-color: var(--gold); box-shadow: var(--shadow-gold); }
+
+        .features-strip {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 4rem 0;
+            animation: fadeInScale 1s var(--transition-smooth) 1s backwards;
+            border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); overflow: hidden;
+        }
+        .feature-item { text-align: center; padding: 2.2rem 1.5rem; border-right: 1px solid var(--border-subtle); transition: background 0.4s; }
+        .feature-item:last-child { border-right: none; }
+        .feature-item:hover { background: var(--card-bg-hover); }
+        .feature-number { font-family: 'Cinzel', serif; font-size: 2.6rem; font-weight: 700; color: var(--gold); text-shadow: 0 0 25px rgba(212, 175, 55, 0.35); margin-bottom: 0.3rem; }
+        .feature-label { font-size: 0.8rem; color: var(--text-dim-light); letter-spacing: 1.5px; text-transform: uppercase; font-weight: 500; }
+
+        .footer { text-align: center; padding: 2.5rem; border-top: 1px solid var(--border-subtle); margin-top: auto; animation: fadeInScale 1s var(--transition-smooth) 1.2s backwards; }
+        .footer p { color: var(--text-dim-light); font-size: 0.8rem; letter-spacing: 0.5px; }
+
+        @media (max-width: 1024px) {
+            .filter-container { grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+            .filter-card { padding: 2rem 1.2rem; }
+            .filter-card-title { font-size: 1.2rem; }
+            .filter-card-desc { font-size: 0.82rem; }
+            .dna-grid { grid-template-columns: repeat(2, 1fr); max-width: 600px; }
+            .testimonials-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+            .testimonials-grid .testimonial-card:last-child { grid-column: span 2; max-width: 400px; justify-self: center; }
+            .video-thumbnails { grid-template-columns: repeat(3, 1fr); gap: 0.8rem; }
+            .video-thumb { padding: 1rem 0.8rem; }
+            .trainer-options { grid-template-columns: repeat(3, 1fr); gap: 0.8rem; }
+            .trainer-option { padding: 1rem 0.6rem; }
+            .calc-controls { grid-template-columns: 1fr; gap: 1rem; }
+        }
+        @media (max-width: 768px) {
+            body { cursor: auto; }
+            .custom-cursor { display: none; }
+            .scroll-to-top { bottom: 5rem; right: 1.2rem; width: 38px; height: 38px; font-size: 1rem; }
+            .whatsapp-float { width: 50px; height: 50px; font-size: 1.5rem; bottom: 1.5rem; right: 1.5rem; }
+            .navbar { padding: 1rem 1.5rem; }
+            .navbar-logo { font-size: 1.3rem; letter-spacing: 2px; }
+            .navbar-cta { font-size: 0.72rem; padding: 0.5rem 1.2rem; letter-spacing: 1px; }
+            .hero-section { padding: 6rem 0 1.5rem; }
+            .hero-title { font-size: 2rem; }
+            .hero-subtitle { font-size: 1rem; }
+            .dna-grid { grid-template-columns: 1fr; max-width: 400px; gap: 0.8rem; }
+            .filter-container { grid-template-columns: 1fr; max-width: 450px; margin: 0 auto 2rem; gap: 1rem; }
+            .filter-card { padding: 2rem 1.8rem; }
+            .filter-icon { font-size: 2.8rem; }
+            .calculator-card { padding: 2rem 1.5rem; }
+            .calc-result { font-size: 3rem; }
+            .testimonials-grid { grid-template-columns: 1fr; max-width: 450px; margin: 0 auto; gap: 1.2rem; }
+            .testimonials-grid .testimonial-card:last-child { grid-column: span 1; max-width: 100%; }
+            .video-player-wrapper { aspect-ratio: 16 / 10; }
+            .video-thumbnails { grid-template-columns: 1fr; max-width: 350px; gap: 0.8rem; }
+            .video-thumb { padding: 1rem; }
+            .features-strip { grid-template-columns: repeat(2, 1fr); border-radius: var(--radius-lg); }
+            .feature-item:nth-child(2) { border-right: none; }
+            .feature-item:nth-child(3), .feature-item:nth-child(4) { border-top: 1px solid var(--border-subtle); }
+            .feature-number { font-size: 2rem; }
+            .form-container { padding: 2rem 1.5rem; }
+            .trainer-options { grid-template-columns: 1fr; gap: 0.7rem; }
+            .trainer-option { padding: 1rem; }
+            .form-header h2 { font-size: 1.6rem; }
+        }
+        @media (max-width: 480px) {
+            .main-container { padding: 0 1rem; }
+            .navbar { padding: 0.8rem 1rem; }
+            .navbar-logo { font-size: 1.1rem; }
+            .navbar-cta { font-size: 0.65rem; padding: 0.4rem 1rem; }
+            .hero-section { padding: 5rem 0 1rem; }
+            .hero-badge { font-size: 0.6rem; padding: 0.4rem 1.2rem; letter-spacing: 2px; }
+            .hero-title { font-size: 1.6rem; }
+            .hero-subtitle { font-size: 0.88rem; line-height: 1.6; }
+            .dna-item { padding: 0.8rem 1rem; }
+            .dna-text { font-size: 0.78rem; }
+            .filter-card { padding: 1.6rem 1.2rem; border-radius: var(--radius-md); }
+            .filter-card-title { font-size: 1.1rem; }
+            .filter-card-desc { font-size: 0.8rem; }
+            .calculator-card { padding: 1.5rem 1rem; border-radius: var(--radius-md); }
+            .calculator-card h3 { font-size: 1.3rem; }
+            .calc-result { font-size: 2.5rem; }
+            .video-player-wrapper { aspect-ratio: 16 / 11; border-radius: var(--radius-md); }
+            .video-placeholder-icon { font-size: 3rem; }
+            .video-placeholder-text { font-size: 1rem; }
+            .testimonials-header h2 { font-size: 1.5rem; }
+            .testimonial-card { padding: 1.8rem 1.3rem; }
+            .features-strip { grid-template-columns: 1fr; border-radius: var(--radius-md); }
+            .feature-item { border-right: none; border-bottom: 1px solid var(--border-subtle); padding: 1.5rem 1rem; }
+            .feature-item:last-child { border-bottom: none; }
+            .feature-number { font-size: 1.8rem; }
+            .form-container { padding: 1.5rem 1rem; border-radius: var(--radius-md); }
+            .form-header h2 { font-size: 1.3rem; }
+            .form-group input, .form-group select, .form-group textarea { padding: 0.8rem 1rem; font-size: 0.85rem; }
+            .submit-btn { padding: 1rem; font-size: 0.9rem; letter-spacing: 1px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="custom-cursor" id="customCursor"></div>
+    <div id="particles-container"></div>
+    <div class="bg-grid"></div>
+
+    <nav class="navbar">
+        <div class="navbar-logo">CREDIT<span style="font-weight:400;">ELITE</span></div>
+        <a href="#form-section" class="navbar-cta">Quiero Jalar</a>
+    </nav>
+
+    <a href="https://wa.me/525551234567?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20CreditElite%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n%20antes%20de%20aplicar." class="whatsapp-float" target="_blank" rel="noopener">
+        <span>💬</span>
+        <span class="whatsapp-tooltip">¿Dudas? Chatea con nosotros</span>
+    </a>
+
+    <div class="main-container" id="mainContainer">
+        <section class="hero-section">
+            <div class="hero-badge">✦ Reclutamiento 2026 ✦</div>
+            <h1 class="hero-title">Súbete a la Chamba que<br><span class="gold-text">Sí Deja Lana</span></h1>
+            <p class="hero-subtitle">Tres caminos. Un solo destino: ser un asesor de crédito rifado. Descubre el perfil que mejor le cae a tu momento profesional y únete a la banda que está rompiéndola en el negocio crediticio.</p>
+        </section>
+
+        <section class="dna-section">
+            <div class="dna-header"><h3>¿Tienes Madera para Esto?</h3><p>Esto es lo que buscamos. Si te queda el saco, échale.</p></div>
+            <div class="dna-grid">
+                <div class="dna-item"><span class="dna-icon">🌅</span><span class="dna-text"><strong>Madrugar no te pesa.</strong> Sabes que el que madruga, Dios lo ayuda y el cliente también.</span></div>
+                <div class="dna-item"><span class="dna-icon">🚫</span><span class="dna-text"><strong>Un "no" te motiva, no te frena.</strong> No te achicopala el rechazo, le sigues dando.</span></div>
+                <div class="dna-item"><span class="dna-icon">🎯</span><span class="dna-text"><strong>No necesitas que te anden arreando.</strong> Eres autosuficiente y te pones las pilas solo.</span></div>
+                <div class="dna-item"><span class="dna-icon">📚</span><span class="dna-text"><strong>Te gusta aprender cañón.</strong> No te da hueva capacitarte; quieres ser el mejor.</span></div>
+                <div class="dna-item"><span class="dna-icon">🤝</span><span class="dna-text"><strong>Juegas en equipo sin hacerla de pedo.</strong> Ayudas al de al lado y te dejas ayudar.</span></div>
+                <div class="dna-item"><span class="dna-icon">💸</span><span class="dna-text"><strong>Quieres lana en serio, no un sueldito.</strong> Buscas comisiones sin tope, no un salario fijo equis.</span></div>
+            </div>
+        </section>
+
+        <div class="filter-container" id="filterContainer">
+            <div class="filter-card senior-card" data-profile="senior">
+                <span class="filter-icon">🦅</span>
+                <h3 class="filter-card-title">BROKERS</h3>
+                <p class="filter-card-desc">Ya traes cartera y le sabes al cierre pesado. Vienes a facturar cañón desde el día uno, sin rodeos, te apoyamos en aumentar tus ingresos.</p>
+                <span class="filter-card-tag">Senior</span>
+            </div>
+            <div class="filter-card" data-profile="trainee">
+                <span class="filter-icon">🚀</span>
+                <h3 class="filter-card-title">Gerente de Sucursal</h3>
+                <p class="filter-card-desc">Sus funciones clave incluyen liderar equipos, brindar excelente servicio al cliente, gestionar presupuestos, implementar estrategias comerciales y capacitar personal.</p>
+                <span class="filter-card-tag">Trainee</span>
+            </div>
+            <div class="filter-card certifier-card" data-profile="certifier">
+                <span class="filter-icon">🏆</span>
+                <h3 class="filter-card-title">asesores</h3>
+                <p class="filter-card-desc">Ya eres un máster en tu plaza. Quieres armar tu propio equipazo y dejar huella en la industria del crédito.</p>
+                <span class="filter-card-tag">Líder</span>
+            </div>
+        </div>
+
+        <section class="calculator-section">
+            <div class="calculator-card">
+                <h3>¿Cuánto Podrías Ganar?</h3>
+                <p class="calc-subtitle">Mueve los controles y descubre tu potencial de lana mensual</p>
+                <div class="calc-result" id="calcResult">$0</div>
+                <div class="calc-result-label">Pesos Mensuales Estimados</div>
+                <div class="calc-controls">
+                    <div class="calc-control">
+                        <label>Créditos al Mes: <span class="range-value" id="creditsValue">4</span></label>
+                        <input type="range" id="creditsSlider" min="1" max="20" value="4" oninput="updateCalculator()">
+                    </div>
+                    <div class="calc-control">
+                        <label>Tipo de Crédito:</label>
+                        <select id="creditType" onchange="updateCalculator()">
+                            <option value="hipotecario">Hipotecario</option>
+                            <option value="libre-inversion" selected>Libre Inversión</option>
+                            <option value="automotriz">Automotriz</option>
+                        </select>
+                    </div>
+                </div>
+                <a href="#filterContainer" class="calc-cta" id="calcCtaBtn">Quiero Ganar Esto ✦</a>
+            </div>
+        </section>
+
+        <section class="testimonials-section">
+            <div class="testimonials-header"><h2>Raza que Ya la Rompió con CreditElite</h2><p>Testimonios de agentes que le dieron un giro cabrón a su chamba</p></div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"Entré sin saber nada de créditos, estaba bien morro en esto. En 6 meses ya andaba cerrando hipotecarios por encima de la meta. La capacitación con Carlos Mendoza me cambió el parche y ahora por fin me alcanza para los chescos y el aguacate."</p>
+                    <div class="testimonial-author"><div class="testimonial-avatar">AG</div><div class="testimonial-info"><div class="author-name">Andrea Guzmán</div><div class="author-role">Asesora Hipotecaria · 18 meses en la chamba</div></div></div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"Ya traía callo vendiendo, pero crédito era otro pedo. María Fernanda me enseñó a estructurar libre inversión bien chingón. Hoy ando facturando el triple que en mi jale anterior y hasta me sobra para el fin de semana."</p>
+                    <div class="testimonial-author"><div class="testimonial-avatar">RL</div><div class="testimonial-info"><div class="author-name">Ricardo Linares</div><div class="author-role">Especialista Libre Inversión · 2 años rifándola</div></div></div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"Llegué como asesora senior y en un año ya traigo un equipo de 12 personas a mi cargo. CreditElite es una chulada: me dieron la plataforma para certificarme y multiplicar mi lana bien macizo."</p>
+                    <div class="testimonial-author"><div class="testimonial-avatar">MP</div><div class="testimonial-info"><div class="author-name">Mariana Pacheco</div><div class="author-role">Líder de Equipo · 3 años partiendo el queso</div></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="video-testimonials-section">
+            <div class="video-testimonials-header"><h2>Míralos en Acción</h2><p>Escucha de viva voz cómo CreditElite transformó su carrera</p></div>
+            <div class="video-main-container">
+                <div class="video-player-wrapper" id="videoPlayerWrapper">
+                    <video id="mainVideo" preload="metadata" playsinline><source src="" type="video/mp4">Tu navegador no soporta video HTML5.</video>
+                    <div class="video-placeholder" id="videoPlaceholder" onclick="playVideo()">
+                        <div class="video-placeholder-icon">▶</div>
+                        <div class="video-placeholder-text">Selecciona un Testimonio</div>
+                        <div class="video-placeholder-hint">Haz clic en uno de los empleados</div>
+                    </div>
+                    <div class="video-controls-bar" id="videoControls">
+                        <button class="video-play-btn" id="videoPlayBtn" onclick="togglePlay()">▶</button>
+                        <div class="video-progress-bar" id="videoProgressBar" onclick="seekVideo(event)"><div class="video-progress-fill" id="videoProgressFill" style="width:0%;"></div></div>
+                        <span class="video-time" id="videoTime">0:00 / 0:00</span>
+                    </div>
+                </div>
+            </div>
+            <div class="video-thumbnails" id="videoThumbnails">
+                <div class="video-thumb active" data-video="0" onclick="switchVideo(0)"><div class="video-thumb-icon">▶</div><div class="video-thumb-info"><div class="thumb-name">Andrea Guzmán</div><div class="thumb-role">Asesora Hipotecaria</div><div class="thumb-duration">1:45 min</div></div></div>
+                <div class="video-thumb" data-video="1" onclick="switchVideo(1)"><div class="video-thumb-icon">▶</div><div class="video-thumb-info"><div class="thumb-name">Ricardo Linares</div><div class="thumb-role">Especialista Libre Inversión</div><div class="thumb-duration">2:10 min</div></div></div>
+                <div class="video-thumb" data-video="2" onclick="switchVideo(2)"><div class="video-thumb-icon">▶</div><div class="video-thumb-info"><div class="thumb-name">Mariana Pacheco</div><div class="thumb-role">Líder de Equipo</div><div class="thumb-duration">1:55 min</div></div></div>
+            </div>
+            <div class="video-upload-info"><p>📁 <strong>¿Cómo agrego mis videos?</strong> Coloca tus archivos .mp4 en la carpeta del proyecto y actualiza las rutas en <code>videoSources</code> dentro del JavaScript. También puedes usar enlaces de YouTube, Drive o cualquier URL directa a un archivo .mp4.</p></div>
+        </section>
+
+        <div class="form-wrapper" id="formWrapper">
+            <div class="form-container" id="formSection">
+                <div class="form-header"><h2 id="formTitle">Échale y Aplica</h2><p id="formSubtitle">Selecciona un perfil para desbloquear el formulario</p></div>
+                <div class="trainer-select">
+                    <label>🧑‍🏫 Elige al Mentor que te va a Echar la Mano:</label>
+                    <div class="trainer-options">
+                        <div class="trainer-option" data-trainer="carlos"><div class="trainer-name">Carlos Mendoza</div><div class="trainer-specialty">Crédito Hipotecario</div><span class="vacancy-badge">Solo 3 lugares</span></div>
+                        <div class="trainer-option" data-trainer="maria"><div class="trainer-name">María Fernanda</div><div class="trainer-specialty">Libre Inversión</div><span class="vacancy-badge">Solo 2 lugares</span></div>
+                        <div class="trainer-option" data-trainer="roberto"><div class="trainer-name">Roberto Álvarez</div><div class="trainer-specialty">Crédito Automotriz</div><span class="vacancy-badge">Solo 4 lugares</span></div>
+                    </div>
+                </div>
+                <div class="form-group"><label>Nombre Completo</label><input type="text" placeholder="Ej: Ana García López" id="fullName"></div>
+                <div class="form-group"><label>Correo Electrónico</label><input type="email" placeholder="tu@email.com" id="email"></div>
+                <div class="form-group"><label>Cel / WhatsApp</label><input type="tel" placeholder="+52 555 123 4567" id="phone"></div>
+                <div class="form-group" id="experienceField" style="display:none;"><label>Años de Experiencia en Créditos</label><input type="number" placeholder="Ej: 5" id="experienceYears" min="0"></div>
+                <div class="form-group" id="teamSizeField" style="display:none;"><label>Tamaño de tu Equipo Actual (si ya traes banda)</label><select id="teamSize"><option value="" disabled selected>Selecciona una opción</option><option value="1-5">1 a 5 personas</option><option value="6-15">6 a 15 personas</option><option value="16-30">16 a 30 personas</option><option value="30+">Más de 30 personas</option></select></div>
+                <div class="form-group"><label>¿Por qué quieres jalar con CreditElite?</label><textarea rows="3" placeholder="Cuéntanos qué te motiva a entrarle..." id="motivation"></textarea></div>
+
+                <!-- Botones de cambio de perfil -->
+                <div class="switch-buttons-container" id="switchButtons">
+                    <span style="font-size:0.78rem;color:var(--text-dim-light);">Ver otra opción:</span>
+                </div>
+
+                <button class="submit-btn" onclick="submitApplication()">✦ Mandar Aplicación ✦</button>
+            </div>
+        </div>
+
+        <div class="features-strip">
+            <div class="feature-item"><div class="feature-number">+45%</div><div class="feature-label">Comisión Promedio</div></div>
+            <div class="feature-item"><div class="feature-number">3</div><div class="feature-label">Mentores Rifados</div></div>
+            <div class="feature-item"><div class="feature-number">90 Días</div><div class="feature-label">Capacitación</div></div>
+            <div class="feature-item"><div class="feature-number">Sin Tope</div><div class="feature-label">De Lana</div></div>
+        </div>
+
+        <div class="footer"><p>© 2026 CreditElite. Todos los derechos reservados. | Confidencialidad Garantizada | Aviso de Privacidad</p></div>
+    </div>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-to-top" id="scrollToTop" title="Volver arriba"><span class="arrow-icon">↑</span></button>
+
+    <!-- EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+        emailjs.init("3pvPXecimG-0Fsd0d");
+
+        let selectedProfile = null;
+        let selectedTrainer = null;
+        let currentVideoIndex = 0;
+        let videoPlaying = false;
+
+        const videoSources = [
+            { src: '', poster: '', name: 'Andrea Guzmán', role: 'Asesora Hipotecaria', duration: '1:45' },
+            { src: '', poster: '', name: 'Ricardo Linares', role: 'Especialista Libre Inversión', duration: '2:10' },
+            { src: '', poster: '', name: 'Mariana Pacheco', role: 'Líder de Equipo', duration: '1:55' }
+        ];
+
+        // Cursor
+        const cursor = document.getElementById('customCursor');
+        let mx = 0, my = 0, cx = 0, cy = 0;
+        document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+        (function anim() { cx += (mx - cx) * 0.12; cy += (my - cy) * 0.12; cursor.style.left = cx + 'px'; cursor.style.top = cy + 'px'; requestAnimationFrame(anim); })();
+        document.querySelectorAll('a, button, .filter-card, .trainer-option, .dna-item, input, select, textarea, .navbar-cta, .submit-btn, .testimonial-card, .calc-cta, .video-thumb, .video-placeholder, .video-play-btn, .video-progress-bar, .switch-profile-btn, .scroll-to-top').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add(el.classList.contains('filter-card') || el.classList.contains('submit-btn') || el.classList.contains('testimonial-card') || el.classList.contains('calc-cta') || el.classList.contains('switch-profile-btn') || el.classList.contains('scroll-to-top') ? 'hover-btn' : 'hover-link'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hover-link', 'hover-btn'));
+        });
+
+        // Scroll to top
+        const stt = document.getElementById('scrollToTop');
+        window.addEventListener('scroll', () => stt.classList.toggle('visible', window.scrollY > 500));
+        stt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // Partículas
+        for (let i = 0; i < 55; i++) {
+            const p = document.createElement('div'); p.classList.add('particle');
+            const s = Math.random() * 3.5 + 2;
+            p.style.cssText = `width:${s}px;height:${s}px;left:${Math.random()*100}%;animation-delay:${Math.random()*10}s;animation-duration:${Math.random()*10+8}s`;
+            document.getElementById('particles-container').appendChild(p);
+        }
+
+        // Calculadora
+        function updateCalculator() {
+            const credits = +document.getElementById('creditsSlider').value;
+            document.getElementById('creditsValue').textContent = credits;
+            const rates = { hipotecario: 25000, 'libre-inversion': 18000, automotriz: 12000 };
+            document.getElementById('calcResult').textContent = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', minimumFractionDigits: 0 }).format(credits * rates[document.getElementById('creditType').value]);
+        }
+        updateCalculator();
+
+        // Paneles toggle
+        function toggleProfile(profile, el) {
+            if (el.classList.contains('selected')) { closeForm(); return; }
+            openForm(profile, el);
+        }
+
+        function openForm(profile, el) {
+            document.querySelectorAll('.filter-card').forEach(c => c.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedProfile = profile;
+            const fw = document.getElementById('formWrapper');
+            fw.classList.add('active'); fw.classList.remove('closing');
+            const ef = document.getElementById('experienceField'), tf = document.getElementById('teamSizeField');
+            ef.style.display = 'none'; tf.style.display = 'none';
+            if (profile === 'senior') { document.getElementById('formTitle').textContent = 'Aplicación · BROKERS'; document.getElementById('formSubtitle').textContent = 'Sabemos que ya la rompes. Queremos conocerte mejor, carnal.'; ef.style.display = 'block'; }
+            else if (profile === 'trainee') { document.getElementById('formTitle').textContent = 'Aplicación · Gerente de Sucursal'; document.getElementById('formSubtitle').textContent = 'Liderazgo y gestión. Queremos conocer tu visión.'; }
+            else if (profile === 'certifier') { document.getElementById('formTitle').textContent = 'Aplicación · Asesores'; document.getElementById('formSubtitle').textContent = 'Estás listo para armar tu equipo. Hablemos de tu banda.'; ef.style.display = 'block'; tf.style.display = 'block'; }
+            updateSwitchButtons(profile);
+            setTimeout(() => document.getElementById('formSection').scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 200);
+        }
+
+        function updateSwitchButtons(cp) {
+            const sc = document.getElementById('switchButtons');
+            if (!sc) return;
+            const labels = { senior: '🦅 BROKERS', trainee: '🚀 Gerente', certifier: '🏆 Asesores' };
+            let h = '<span style="font-size:0.78rem;color:var(--text-dim-light);">Ver otra opción:</span>';
+            ['senior','trainee','certifier'].filter(p => p !== cp).forEach(p => h += `<button class="switch-profile-btn" onclick="switchProfileFromButton('${p}')" style="margin-left:0.5rem;">${labels[p]}</button>`);
+            sc.innerHTML = h;
+            document.querySelectorAll('.switch-profile-btn').forEach(b => { b.addEventListener('mouseenter', () => cursor.classList.add('hover-btn')); b.addEventListener('mouseleave', () => cursor.classList.remove('hover-btn')); });
+        }
+
+        function switchProfileFromButton(profile) {
+            const card = document.querySelector(`.filter-card[data-profile="${profile}"]`);
+            if (card) openForm(profile, card);
+        }
+
+        function closeForm() {
+            document.querySelectorAll('.filter-card').forEach(c => c.classList.remove('selected'));
+            selectedProfile = null;
+            const fw = document.getElementById('formWrapper');
+            fw.classList.add('closing'); fw.classList.remove('active');
+        }
+
+        document.querySelectorAll('.filter-card').forEach(card => card.addEventListener('click', function(e) { e.stopPropagation(); toggleProfile(this.getAttribute('data-profile'), this); }));
+        document.addEventListener('click', function(e) {
+            const fw = document.getElementById('formWrapper');
+            if (fw.classList.contains('active') && !fw.contains(e.target) && !e.target.closest('.filter-card') && !e.target.closest('.switch-profile-btn')) closeForm();
+        });
+        document.getElementById('calcCtaBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            const tc = document.querySelector('.filter-card[data-profile="trainee"]');
+            if (tc) { openForm('trainee', tc); document.getElementById('filterContainer').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        });
+
+        // Mentor
+        document.querySelectorAll('.trainer-option').forEach(o => o.addEventListener('click', function(e) {
+            e.stopPropagation();
+            document.querySelectorAll('.trainer-option').forEach(x => x.classList.remove('selected-option'));
+            this.classList.add('selected-option');
+            selectedTrainer = this.getAttribute('data-trainer');
+        }));
+
+        // Video
+        const mv = document.getElementById('mainVideo'), vp = document.getElementById('videoPlaceholder'), vpb = document.getElementById('videoPlayBtn'), vpg = document.getElementById('videoProgressBar'), vpf = document.getElementById('videoProgressFill'), vt = document.getElementById('videoTime');
+        function switchVideo(i) {
+            currentVideoIndex = i; const vd = videoSources[i];
+            document.querySelectorAll('.video-thumb').forEach((t, j) => t.classList.toggle('active', j === i));
+            if (!vd.src) { mv.pause(); mv.removeAttribute('src'); mv.load(); vp.classList.remove('hidden'); vp.querySelector('.video-placeholder-text').textContent = '📹 ' + vd.name; vp.querySelector('.video-placeholder-hint').textContent = 'Agrega ruta en videoSources[' + i + '].src'; videoPlaying = false; updatePlayButton(); vpf.style.width = '0%'; vt.textContent = '0:00 / ' + vd.duration; return; }
+            mv.querySelector('source').setAttribute('src', vd.src); if (vd.poster) mv.setAttribute('poster', vd.poster); mv.load(); playVideo();
+            vp.querySelector('.video-placeholder-text').textContent = vd.name; vp.querySelector('.video-placeholder-hint').textContent = vd.role;
+        }
+        function playVideo() { if (!videoSources[currentVideoIndex].src) return; mv.play().then(() => { videoPlaying = true; vp.classList.add('hidden'); updatePlayButton(); }).catch(() => vp.classList.remove('hidden')); }
+        function togglePlay() { videoPlaying ? (mv.pause(), videoPlaying = false, vp.classList.remove('hidden')) : playVideo(); updatePlayButton(); }
+        function updatePlayButton() { vpb.textContent = videoPlaying ? '⏸' : '▶'; }
+        function seekVideo(e) { if (!videoSources[currentVideoIndex].src) return; const r = vpg.getBoundingClientRect(); if (mv.duration) mv.currentTime = ((e.clientX - r.left) / r.width) * mv.duration; }
+        mv.addEventListener('timeupdate', () => { if (mv.duration) { vpf.style.width = (mv.currentTime / mv.duration) * 100 + '%'; vt.textContent = `${Math.floor(mv.currentTime/60)}:${String(Math.floor(mv.currentTime%60)).padStart(2,'0')} / ${Math.floor(mv.duration/60)}:${String(Math.floor(mv.duration%60)).padStart(2,'0')}`; } });
+        mv.addEventListener('ended', () => { videoPlaying = false; vp.classList.remove('hidden'); updatePlayButton(); vpf.style.width = '0%'; vt.textContent = '0:00 / ' + videoSources[currentVideoIndex].duration; });
+        mv.addEventListener('click', togglePlay);
+        updatePlayButton(); vt.textContent = '0:00 / ' + videoSources[0].duration;
+        vp.querySelector('.video-placeholder-text').textContent = videoSources[0].name;
+        vp.querySelector('.video-placeholder-hint').textContent = videoSources[0].role;
+
+        // Envío
+        function submitApplication() {
+            const fn = document.getElementById('fullName').value.trim(), em = document.getElementById('email').value.trim(), ph = document.getElementById('phone').value.trim(), mo = document.getElementById('motivation').value.trim();
+            const ey = document.getElementById('experienceYears')?.value || 'No especificado', ts = document.getElementById('teamSize')?.value || 'No aplica';
+            if (!selectedProfile) { alert('⚠️ Elige tu perfil primero.'); return; }
+            if (!selectedTrainer) { alert('⚠️ Elige al mentor.'); return; }
+            if (!fn || !em || !ph || !mo) { alert('⚠️ Llena todos los campos.'); return; }
+            const tNames = { carlos: 'Carlos Mendoza (Hipotecario)', maria: 'María Fernanda (Libre Inversión)', roberto: 'Roberto Álvarez (Automotriz)' };
+            const pLabels = { senior: 'BROKERS', trainee: 'Gerente de Sucursal', certifier: 'Asesores' };
+            const btn = document.querySelector('.submit-btn'), orig = btn.textContent;
+            btn.textContent = '⏳ Enviando...'; btn.disabled = true;
+            const params = { fullName: fn, email: em, phone: ph, profile: pLabels[selectedProfile], trainer: tNames[selectedTrainer], experienceYears: ey, teamSize: ts, motivation: mo, date: new Date().toLocaleDateString('es-MX', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' }) };
+            emailjs.send('service_kbfrskh', 'template_32v7gd6', params)
+                .then(() => { console.log('✅ Correo reclutador enviado'); return emailjs.send('service_kbfrskh', 'template_aa7hqo59', params); })
+                .then(() => {
+                    console.log('✅ Auto-reply enviado');
+                    alert('✅ ¡Aplicación enviada con éxito!\n\nRevisa tu correo, te mandamos confirmación.\nTe contactamos en 24-48 horas.');
+                    document.getElementById('fullName').value = document.getElementById('email').value = document.getElementById('phone').value = document.getElementById('motivation').value = '';
+                    if (document.getElementById('experienceYears')) document.getElementById('experienceYears').value = '';
+                    if (document.getElementById('teamSize')) document.getElementById('teamSize').value = '';
+                    document.querySelectorAll('.trainer-option').forEach(o => o.classList.remove('selected-option'));
+                    selectedTrainer = null; closeForm(); btn.textContent = orig; btn.disabled = false;
+                })
+                .catch(err => { console.error('Error:', err); console.log('Respaldo:', params); alert('⚠️ Error al enviar. Datos guardados en consola.'); btn.textContent = orig; btn.disabled = false; });
+        }
+        console.log('🚀 CreditElite listo');
+    </script>
+</body>
+</html>
